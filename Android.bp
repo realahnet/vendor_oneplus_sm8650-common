@@ -21370,3 +21370,174 @@ install_symlink {
     installed_location: "lib64/libq3dtools_adreno.so",
     symlink_target: "/vendor/lib64/egl/libq3dtools_adreno.so",
 }
+
+// Minimal stock UAH + IUrcc bring-up for CamPerf (ColorOS parity).
+// Overrides Lineage odm liboplus-uah-client stub (hardware/oplus/uah-client).
+
+cc_prebuilt_library_shared {
+    name: "liboplus-uah-client",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/liboplus-uah-client.so",
+            ],
+            shared_libs: [
+                "vendor.oplus.hardware.urcc-V1-ndk",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "liburcccore",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/liburcccore.so",
+            ],
+            shared_libs: [
+                "android.frameworks.stats-V1-ndk",
+                "vendor.oplus.hardware.urcc-V1-ndk",
+                "libbase",
+                "liblog",
+                "libcutils",
+                "libxml2",
+                "libbinder_ndk",
+                "libutils",
+                "libcrypto",
+                "libprotobuf-cpp-lite-21.7",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libthermalclient",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libthermalclient.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libuahcore",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libuahcore.so",
+            ],
+            shared_libs: [
+                "libthermalclient",
+                "vendor.oplus.hardware.urcc-V1-ndk",
+                "libbase",
+                "liblog",
+                "libcutils",
+                "libprotobuf-cpp-lite-21.7",
+                "libxml2",
+                "libcrypto",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "vendor.oplus.hardware.urcc-service",
+    owner: "oneplus",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/bin/hw/vendor.oplus.hardware.urcc-service",
+            ],
+            shared_libs: [
+                "vendor.oplus.hardware.urcc-V1-ndk",
+                "libbase",
+                "liblog",
+                "libcutils",
+                "libbinder_ndk",
+                "libcrypto",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    device_specific: true,
+    relative_install_path: "hw",
+    init_rc: ["proprietary/odm/etc/init/vendor.oplus.hardware.urcc-service.rc"],
+    vintf_fragments: ["proprietary/odm/etc/vintf/manifest/vendor.oplus.hardware.urcc-service.xml"],
+    required: [
+        "liburcccore",
+        "libuahcore",
+        "liboplus-uah-client",
+    ],
+}
+
+prebuilt_etc {
+    name: "uahconfig.pb",
+    owner: "oneplus",
+    src: "proprietary/odm/etc/uah/uahconfig.pb",
+    sub_dir: "uah",
+    device_specific: true,
+}
